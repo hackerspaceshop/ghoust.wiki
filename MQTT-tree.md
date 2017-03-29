@@ -10,8 +10,8 @@
 /GHOUST/clients/GHOUST_<ID1>-<ID2>/config/led
 /GHOUST/clients/GHOUST_<ID1>-<ID2>/config/vibro
 /GHOUST/clients/GHOUST_<ID1>-<ID2>/config/buzzer
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accelerometer
-
+/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_warn
+/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_out
 
 erklaerungen:
 
@@ -21,7 +21,7 @@ erklaerungen:
 /GHOUST/clients/GHOUST_<ID1>-<ID2>/status
 
 verwende ich derzeit noch nicht.
-sollte wohl CONNECTED / DISCONNECTED reinschreiben, vilelicht macht das aber auch der server.
+sollte wohl CONNECTED / DISCONNECTED reinschreiben, villeicht macht das aber auch der server.
 
 
 --
@@ -62,6 +62,7 @@ wird derzeit noch nicht verwendet und die werte sind relativ zum accelerometer.
 
 vielleicht sollten wir es ueber MQTT TRIGGERN wenn wir diese events geschickt haben wollen.
 beim start eines menuevorgangs oder so..
+
 --
 
 im config tree werden values vom server am client gesetzt.
@@ -71,7 +72,7 @@ RAW:1023,1023,1023
 = R,G,B die einzenlnen felder muessen derzeit noch genau 4 zeichen lang sein.
 zB 0023 statt ,23,  also RAW:0023,0512,1023
 
-es wird noch einen vierten parameter geben fuer ein timeout nach dem diese farbe wieder weg geht.
+es wird noch einen vierten parameter geben fuer ein timeout nach dem diese farbe wieder verschwindet.
 
 PRESET:<1-5> (noch nicht implementiert)
 
@@ -98,7 +99,8 @@ diese events sind blocking und sollten derzeit nicht WAEHREND dem spiel aufgeruf
 (hoert ohnehin keiner.)
 
 RAW:<frequency>,<duration>
-
+setzt den buzzer fuer eine gewissen zeit auf eine gewisse frequenz.
+(nonblocking)
 
 --
 
@@ -106,7 +108,12 @@ RAW:<frequency>,<duration>
 erwartet  eine float zahl..
 derzeit default 10.0 
 
+damit setzt man den THRESHOLD bevor ein warning getriggert wird.
+
 
 /GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_out
 erwartet eine float zahl..
 derzeit default 20.0 
+
+
+damit setzt man den THRESHOLD bevor ein OUTSHOCK getriggert wird.
