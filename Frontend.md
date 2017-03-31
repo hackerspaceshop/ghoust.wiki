@@ -1,5 +1,4 @@
-# Frontend
-
+  
 ## Data
 Ich schreibe hier mal auf welche Daten ich für das Frontend brauche (wenn ich das alles richtig verstanden habe):
 
