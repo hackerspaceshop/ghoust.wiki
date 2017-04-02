@@ -1,119 +1,143 @@
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/status
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/status
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/button
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/accelerometer
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/gestures
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/button
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/accelerometer
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/gestures
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/led
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/vibro
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/buzzer
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_warn
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_out
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/led
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/vibro
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/buzzer
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_warn
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_out
 
-erklaerungen:
-
-
---
-
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/status
-
-verwende ich derzeit noch nicht.
-sollte wohl CONNECTED / DISCONNECTED reinschreiben, villeicht macht das aber auch der server.
 
 
 --
 
-im events tree werden events am client an den server geschickt
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/status
 
+currently not in use
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/button
-
-da werden diese values reingeschrieben:
-CLICK und LONGPRESS
+should state CONNECTED / DISCONNECTED, maybe the server will handle this.
 
 
 --
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/accelerometer
-derzeit wird da reingeschrieben:
-WARNSHOCK (<float>)
-OUTSHOCK (<float>)
+the **events** tree is reports events that happen at the client side.
 
-(<float>) == der wert der zu dem trigger gefuehrt hat
-(eine anzahl von shocks ueber einen zeitraum der grosser ist als der threshold)
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/button
+
+contains CLICK or LONGPRESS .. pretty self explaining. duh?
+
 
 --
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/events/gestures
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/accelerometer
 
+currently reports:
 
-PORTRAIT_UP
-PORTRAIT_DOWN
-LANDSCAPE_RIGHT   
-LANDSCAPE_LEFT     
-FLAT
+ WARNSHOCK (\<float\>)
 
+ OUTSHOCK (\<float\>)
 
-koennte man mal nehmen zur spielconfig oder so..
-wird derzeit noch nicht verwendet und die werte sind relativ zum accelerometer.
+(\<float\>) == the value that triggered the event (should be above threshold)
 
-vielleicht sollten wir es ueber MQTT TRIGGERN wenn wir diese events geschickt haben wollen.
-beim start eines menuevorgangs oder so..
+currently this is a value that is higher than an accumulated sum of shock events over a certain time.
 
 --
 
-im config tree werden values vom server am client gesetzt.
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/gestures
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/led
+
+* PORTRAIT_UP
+* PORTRAIT_DOWN
+* LANDSCAPE_RIGHT   
+* LANDSCAPE_LEFT     
+* FLAT
+
+reports orientation of the chip.
+
+could be used in configuration for example
+
+maybe this should be triggeed ofer an MQTT config request for menu setups and such.
+
+--
+
+the config tree sets values and state on the client.
+
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/led
+
 RAW:1023,1023,1023  
-= R,G,B die einzenlnen felder muessen derzeit noch genau 4 zeichen lang sein.
-zB 0023 statt ,23,  also RAW:0023,0512,1023
 
-es wird noch einen vierten parameter geben fuer ein timeout nach dem diese farbe wieder verschwindet.
+= R,G,B each field NEEDS to be 4 bytes long currently.
 
-PRESET:<1-5> (noch nicht implementiert)
+0023 instead of ,23,  for example RAW:0023,0512,1023
+
+there will be a fourth parameter for a timeout that will be triggered over a timer asynchronously.
 
 
---
+TBD: 
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/vibro
+PRESET:\<1-5\> 
 
-PRESET:<1-4>
-unterschiedliche vibromuster. TBD
-
-RAW:<frequency>,<duration>
+maybe some rainbow animation or something similar..
 
 
 --
 
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/vibro
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/buzzer
+PRESET:\<1-4\>
+
+different vibration patterns.
+
+these need to be tested and implemented 
+
+also documentation needs to be written..
+
+RAW:\<frequency\>,\<duration\>
 
 
-PRESET:<1-5>
-unterschiedliche sounds.
-diese events sind blocking und sollten derzeit nicht WAEHREND dem spiel aufgerufen werden.
-(hoert ohnehin keiner.)
-
-RAW:<frequency>,<duration>
-setzt den buzzer fuer eine gewissen zeit auf eine gewisse frequenz.
-(nonblocking)
 
 --
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_warn
-erwartet  eine float zahl..
-derzeit default 10.0 
 
-damit setzt man den THRESHOLD bevor ein warning getriggert wird.
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/buzzer
 
 
-/GHOUST/clients/GHOUST_<ID1>-<ID2>/config/accel_out
-erwartet eine float zahl..
-derzeit default 20.0 
+PRESET:\<1-5\>
+
+plays one of five different sounds.
+
+this event is BLOCKING and should NOT be used during an active game!!
 
 
-damit setzt man den THRESHOLD bevor ein OUTSHOCK getriggert wird.
+RAW:\<frequency\>,\<duration\>
+
+setzt buzzer to a frequency for a certain time.  (nonblocking)
+
+--
+
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_warn
+
+sets the threshold before an WARNSHOCK event is triggered
+
+expects a float value
+
+currently defaults to 10.0
+ 
+--
+
+/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_out
+
+sets the threshold before an OUTSHOCK event is triggered
+
+expects a float value
+
+currently defaults to 20.0 
+
+
+
