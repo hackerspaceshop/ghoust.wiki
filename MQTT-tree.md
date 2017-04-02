@@ -1,17 +1,15 @@
 
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/status
-
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/button
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/accelerometer
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/gestures
-
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/led
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/vibro
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/buzzer
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_warn
-/GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_out
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/status
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/button
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/accelerometer
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/events/gestures
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/led
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/vibro
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/buzzer
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_warn
+* /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_out
 
 
 
