@@ -10,7 +10,7 @@
 * /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/buzzer
 * /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_warn
 * /GHOUST/clients/GHOUST_\<ID1\>-\<ID2\>/config/accel_out
-
+* /GHOUST/server/changegame
 
 
 --
@@ -137,5 +137,8 @@ expects a float value
 
 currently defaults to 20.0 
 
+--
 
+/GHOUST/server/changegame
 
+makes the server change the game. payload is a comma-separated list of the game(s) to be started. all current games will be stopped and the new ones initialized.
